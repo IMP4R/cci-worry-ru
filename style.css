@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #173333;
+  --muted: #435754;
+  --paper: #fbfaf6;
+  --panel: #edf3ef;
+  --accent: #07524a;
+  --border: #bdcfc6;
+  font: 100%/1.6 system-ui, sans-serif;
+}
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.wrap { max-width: 58rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+a { color: var(--accent); text-underline-offset: .16em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid #a35219; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip { position: fixed; z-index: 1; top: .5rem; left: .5rem; padding: .4rem .7rem; background: white; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.site-header { background: var(--panel); border-bottom: 1px solid var(--border); }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem; padding-block: .9rem; }
+.brand { font-weight: 750; text-decoration: none; }
+.primary, .pager { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.primary [aria-current] { font-weight: 750; }
+main { padding-block: 1.5rem 3rem; overflow-wrap: break-word; }
+main > section + section { margin-top: 3rem; }
+h1, h2, h3, h4 { line-height: 1.22; }
+h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); letter-spacing: -.025em; margin: .25em 0 .45em; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); }
+h3 { font-size: 1.12rem; }
+.eyebrow { color: var(--accent); font-weight: 700; margin-bottom: 0; }
+.print-button { font: inherit; font-weight: 700; color: white; background: var(--accent); border: 1px solid var(--accent); border-radius: .5rem; padding: .45rem .85rem; cursor: pointer; }
+.pdf-link { display: inline-block; margin-inline-start: .75rem; }
+.print-button:hover { background: #163e38; }
+.cards { list-style: none; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding-inline-start: 0; }
+.cards li { background: #fff; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem 1rem; }
+.cards h3 { margin: .35rem 0; }
+.cards p { margin: .35rem 0; }
+.missing { color: var(--muted); }
+.build-status { color: #653513; border-inline-start: .25rem solid #a35219; background: #faf0e1; padding: .65rem .9rem; }
+.build-status + section { margin-top: 3rem; }
+.document-header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.document-body > :first-child { margin-top: 0; }
+.document-body img, .document-body svg { max-width: 100%; height: auto; }
+.document-body pre { overflow: auto; }
+.document-body figure { margin-inline: 0; }
+.document-body blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: .2rem solid var(--border); }
+.document-body table { border-collapse: collapse; max-width: 100%; }
+.document-body th, .document-body td { border: 1px solid var(--border); padding: .4rem .55rem; text-align: start; vertical-align: top; }
+.document-body th { background: var(--panel); }
+input, textarea, select { font: inherit; color: inherit; max-width: 100%; }
+input:not([type="checkbox"]):not([type="radio"]), textarea { border: 1px solid #798f86; border-radius: .25rem; padding: .2rem .35rem; background: white; }
+textarea { width: 100%; min-height: 4em; resize: vertical; }
+.pager { margin-top: 2rem; padding-block: 1rem; border-top: 1px solid var(--border); }
+.site-footer { color: var(--muted); margin-bottom: 2rem; padding-top: .6rem; border-top: 1px solid var(--border); font-size: .9rem; }
+@page { margin: 15mm; }
+@media print {
+  :root { font-size: 11pt; color: black; background: white; }
+  body { background: white; color: black; }
+  .wrap { max-width: none; padding: 0; }
+  .site-header, .skip, .back, .pager, .print-button, .pdf-link { display: none !important; }
+  .site-footer { color: black; margin: 1em 0 0; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 16pt; }
+  h1, h2, h3, h4, legend { break-after: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  a, .eyebrow { color: black; }
+  .cards { display: block; }
+  .cards li, .document-body tr { break-inside: avoid; }
+  .cards li { margin-block: .35em; padding: .3em .5em; }
+  .document-body th, .document-body td, input, textarea { background: white; color: black; border-color: #555; }
+  .document-body thead { display: table-header-group; }
+}
+
+/* The module source already has inline scroll boxes around two tables.
+   Use the generated inner box as the sole screen scroll container. */
+.document-body div[style="overflow-x:auto"]:has(> .table-scroll) { overflow: visible !important; }
+@media screen {
+  .table-scroll { overflow-x: auto; max-inline-size: 100%; }
+  .table-scroll:focus-visible { outline-offset: -3px; }
+}
+@media print {
+  .table-scroll { display: contents; }
+
+  /* Keep the web print button and the exported w02 on the same named page. */
+  body:has(#w02) { page: cci-w02; }
+  body:has(#w02) main { padding: 0; }
+  body:has(#w02) .document-header { padding-bottom: .25em; margin-bottom: .4em; }
+  body:has(#w02) .document-header h1 { font-size: 14pt; margin: 0; }
+  body:has(#w02) .eyebrow { margin: 0; font-size: 8pt; }
+  body:has(#w02) .site-footer { font-size: 7pt; line-height: 1.15; padding-top: .25em; margin: .4em 0 0; }
+  body:has(#w02) .site-footer p { margin: .15em 0; }
+}
+
+/* Fit the seven-day diaries to the printable width without shrinking the module. */
+@media print {
+  .document-body :is(.m03-log, #m06-p8 .table-scroll > table) {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .document-body :is(.m03-log, #m06-p8 .table-scroll > table) :is(th, td) {
+    padding-inline: .2rem;
+    overflow-wrap: anywhere;
+  }
+  .document-body :is(.m03-log, #m06-p8 .table-scroll > table) tr > :first-child {
+    width: 22%;
+  }
+}
