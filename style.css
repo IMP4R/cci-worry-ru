@@ -1,12 +1,12 @@
 * { box-sizing: border-box; }
 :root {
   color-scheme: light;
-  --ink: #173333;
-  --muted: #435754;
-  --paper: #fbfaf6;
-  --panel: #edf3ef;
-  --accent: #07524a;
-  --border: #bdcfc6;
+  --ink: #252b34;
+  --muted: #515c6c;
+  --paper: #fcfbf8;
+  --panel: #eef2f8;
+  --accent: #2c4a75;
+  --border: #cdd5e2;
   font: 100%/1.6 system-ui, sans-serif;
 }
 body { margin: 0; color: var(--ink); background: var(--paper); }
@@ -31,7 +31,7 @@ h3 { font-size: 1.12rem; }
 .eyebrow { color: var(--accent); font-weight: 700; margin-bottom: 0; }
 .print-button { font: inherit; font-weight: 700; color: white; background: var(--accent); border: 1px solid var(--accent); border-radius: .5rem; padding: .45rem .85rem; cursor: pointer; }
 .pdf-link { display: inline-block; margin-inline-start: .75rem; }
-.print-button:hover { background: #163e38; }
+.print-button:hover { background: #1d3558; }
 .cards { list-style: none; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding-inline-start: 0; }
 .cards li { background: #fff; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem 1rem; }
 .cards h3 { margin: .35rem 0; }
@@ -49,17 +49,92 @@ h3 { font-size: 1.12rem; }
 .document-body th, .document-body td { border: 1px solid var(--border); padding: .4rem .55rem; text-align: start; vertical-align: top; }
 .document-body th { background: var(--panel); }
 input, textarea, select { font: inherit; color: inherit; max-width: 100%; }
-input:not([type="checkbox"]):not([type="radio"]), textarea { border: 1px solid #798f86; border-radius: .25rem; padding: .2rem .35rem; background: white; }
+input:not([type="checkbox"]):not([type="radio"]), textarea { border: 1px solid #727e92; border-radius: .25rem; padding: .2rem .35rem; background: white; }
 textarea { width: 100%; min-height: 4em; resize: vertical; }
 .pager { margin-top: 2rem; padding-block: 1rem; border-top: 1px solid var(--border); }
 .site-footer { color: var(--muted); margin-bottom: 2rem; padding-top: .6rem; border-top: 1px solid var(--border); font-size: .9rem; }
-@page { margin: 15mm; }
+/* The web original uses Open Sans and blue navigation; the handouts
+   use humanist sans with compact, often coloured headings. No webfont fetch. */
+@media screen {
+  :root {
+    --measure: 67ch;
+    --heading: #233b60;
+    --heading-font: "Open Sans", "Segoe UI", system-ui, sans-serif;
+    font: 106.25%/1.65 "Open Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 65rem; }
+  .site-header { background: #fff; }
+  .header-row { justify-content: space-between; gap: .3rem 1.5rem; padding-block: .55rem; }
+  .brand, .primary a { display: inline-flex; align-items: center; min-block-size: 2.6rem; }
+  .brand { color: var(--heading); }
+  .primary { gap: .15rem .35rem; font-size: .92rem; }
+  .primary a { padding-inline: .65rem; border-radius: .3rem; }
+  .primary a:hover, .primary [aria-current] { background: var(--panel); }
+  main { padding-block: clamp(1.25rem, 3.6vw, 2.8rem) 3rem; }
+  main > section[id] { scroll-margin-block-start: 1rem; }
+  main > section + section { margin-top: clamp(2.5rem, 6vw, 4rem); }
+  h1, h2, h3, h4 { color: var(--heading); font-family: var(--heading-font); text-wrap: balance; }
+  h1 { font-size: clamp(1.85rem, 4.3vw, 3rem); font-weight: 700; max-inline-size: 31ch; }
+  h2 { margin: 1.65em 0 .5em; }
+  h3, h4 { margin: 1.35em 0 .4em; }
+  .eyebrow { margin: 0; font-size: .88rem; letter-spacing: .018em; }
+  .intro {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-block-start: .22rem solid var(--accent);
+    border-radius: .45rem;
+    padding: clamp(1rem, 4vw, 2rem);
+  }
+  .intro > h1 + p { font-size: .9rem; color: var(--muted); }
+  main > section > :is(p, ul:not(.cards)) { max-inline-size: var(--measure); }
+  main > section:not(.intro) > h2 { border-bottom: 1px solid var(--border); padding-bottom: .45em; }
+  .cards { gap: .65rem; }
+  .cards li { border-radius: .35rem; padding: .85rem 1rem; }
+  .cards h3 { text-wrap: wrap; margin: 0 0 .3em; }
+  .cards p { color: var(--muted); font-size: .94rem; margin: 0; }
+  .print-button, .pdf-link { min-block-size: 2.6rem; }
+  .pdf-link { padding-block: .45rem; margin: 0 .65rem; }
+  .back { margin: 0 0 1.15rem; font-size: .94rem; }
+  .document-header { margin-bottom: clamp(1.3rem, 4vw, 2.2rem); }
+  .document-body:not(:has(:is(#w01, #w02, #w03, #w04))) {
+    max-inline-size: var(--measure);
+    margin-inline: auto;
+  }
+  .document-header, .back, .pager { max-inline-size: var(--measure); margin-inline: auto; }
+  .document-body :is(h2, h3, h4)[id] { scroll-margin-block-start: 1rem; }
+  .document-body :is(p, ul, ol) { margin-block: .75em 1em; }
+  .document-body :is(ul, ol) { padding-inline-start: 1.45em; }
+  .document-body li + li { margin-block-start: .3em; }
+  .document-body nav { padding: .85rem 1.05rem; border: 1px solid var(--border); border-radius: .35rem; background: var(--panel); }
+  .document-body nav > :first-child { margin-top: 0; }
+  .document-body nav > :last-child { margin-bottom: 0; }
+  .document-body figcaption { color: var(--muted); font-size: .9rem; }
+  .pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
+  .pager a { display: block; padding: .55rem .75rem; border: 1px solid var(--border); border-radius: .3rem; background: #fff; }
+  .site-footer { font-size: .86rem; }
+  @media (max-width: 38rem) {
+    .header-row { align-items: flex-start; flex-direction: column; }
+    .primary a { padding-inline: .45rem; }
+    .pdf-link { margin-inline-start: 0; }
+    .document-body :is(#w01, #w02) th { font-size: .86em; padding-inline: .25em; }
+  }
+}
+
+.document-body .cci-figure { margin: 1.4em auto; max-inline-size: min(100%, 38rem); }
+.cci-figure img { display: block; margin-inline: auto; }
+.cci-figure figcaption { margin-block-start: .5em; text-align: center; }
+
+@page { size: A4 portrait; margin: 15mm; }
 @media print {
   :root { font-size: 11pt; color: black; background: white; }
   body { background: white; color: black; }
   .wrap { max-width: none; padding: 0; }
   .site-header, .skip, .back, .pager, .print-button, .pdf-link { display: none !important; }
+  main { padding-block: 0; }
+  .document-header { padding-bottom: .5em; margin-bottom: .75em; }
   .site-footer { color: black; margin: 1em 0 0; }
+  .cci-figure { break-inside: avoid; }
+  .cci-figure img { max-block-size: 115mm; object-fit: contain; }
   h1 { font-size: 24pt; }
   h2 { font-size: 16pt; }
   h1, h2, h3, h4, legend { break-after: avoid; }
@@ -82,14 +157,18 @@ textarea { width: 100%; min-height: 4em; resize: vertical; }
 @media print {
   .table-scroll { display: contents; }
 
-  /* Keep the web print button and the exported w02 on the same named page. */
+  /* Apply the worksheet's named page to the wrapper and attribution too,
+     so browser print does not create extra portrait sheets. */
+  body:has(#w01) { page: cci-w01; }
   body:has(#w02) { page: cci-w02; }
-  body:has(#w02) main { padding: 0; }
-  body:has(#w02) .document-header { padding-bottom: .25em; margin-bottom: .4em; }
-  body:has(#w02) .document-header h1 { font-size: 14pt; margin: 0; }
-  body:has(#w02) .eyebrow { margin: 0; font-size: 8pt; }
-  body:has(#w02) .site-footer { font-size: 7pt; line-height: 1.15; padding-top: .25em; margin: .4em 0 0; }
-  body:has(#w02) .site-footer p { margin: .15em 0; }
+  body:has(#w03) { page: cci-w03; }
+  body:has(#w04) { page: cci-w04; }
+  .document-body #w01 td textarea { height: 83mm; }
+  body:has(:is(#w01, #w02, #w03, #w04)) .document-header { padding-bottom: .25em; margin-bottom: .4em; }
+  body:has(:is(#w01, #w02, #w03, #w04)) .document-header h1 { font-size: 14pt; margin: 0; }
+  body:has(:is(#w01, #w02, #w03, #w04)) .eyebrow { margin: 0; font-size: 8pt; }
+  body:has(:is(#w01, #w02, #w03, #w04)) .site-footer { font-size: 7pt; line-height: 1.15; padding-top: .25em; margin: .4em 0 0; }
+  body:has(:is(#w01, #w02, #w03, #w04)) .site-footer p { margin: .15em 0; }
 }
 
 /* Fit the seven-day diaries to the printable width without shrinking the module. */
